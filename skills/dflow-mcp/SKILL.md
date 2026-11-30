@@ -17,15 +17,17 @@ A local `dflow-mcp` process can speak stdio with `DFLOW_API=https://k8s.dflow.sh
 
 Call `tools/list` for the names. Do not invent a tool.
 
-The tools cover workspaces, projects, environments, applications, image deploys with optional CPU and memory, GitHub builds, a local directory build, restart without a new release, logs, events, env, secrets, routes, PostgreSQL, a Valkey cache, disks, tasks, templates, recipe checks, tokens, members, operations, and reported issues (`issues_create`, `issues_list`, `issues_inspect`, `issues_refresh_status`).
+Prefer `apps_document_apply` with a `dflow.json` object. That document is the source of truth. Create it before a series of deploy and env calls. An empty `document` is `validation` and does not call the API. Do not put secret values in the arguments. `groups_create` combines applications onto one shared file and does not deploy.
 
-These are not tools: a password, signup, logout, Google or GitHub sign-in, an invite, `environments_delete`, `dflow clusters:register`, and every `dflow-server` command. There is no Kubernetes, shell, or exec tool. There is no ClickUp webhook tool.
+The tools cover workspaces, projects, environments, applications, image deploys with optional CPU and memory, GitHub builds, a local directory build, restart without a new release, logs, events, env, secrets, routes, PostgreSQL, a Valkey cache, disks, tasks, groups, templates, recipe checks, tokens, members, and operations. `workspace_operations_list` pages the workspace Activity feed (`page_token`, `page_size`, optional `chip` and `hide_succeeded_repairs`).
+
+These are not tools: a password, signup, logout, Google or GitHub sign-in, an invite, `environments_delete`, `dflow clusters:register`, and every `dflow-server` command. There is no Kubernetes, shell, or exec tool.
 
 ## How a call behaves
 
-A read times out at 30 seconds. A deploy or other change returns when the API accepts it. It does not wait until the operation succeeds. Call `operations_wait` with the operation id. It returns the phases, the last log lines, and the final URL or failure class. `operations_inspect` still reads one operation. Stop when that status is `failed`.
+A read times out at 30 seconds. A deploy or other change returns when the API accepts it. It does not wait until the operation succeeds. Call `operations_wait` with the operation id. It returns the phases, the last log lines, and the final URL or failure class. `operations_logs` without `follow` re-reads a finished build from Better Stack when the API has query credentials (else Postgres chunks). `follow: true` streams live chunks. `operations_inspect` still reads one operation. Stop when that status is `failed`.
 
-`apps_env_set` replaces the whole variable map. `db_credentials` reveals a connection once. `github_token_set` stores a GitHub token for a private repository. An API token cannot store that GitHub token. The value is not printed back.
+`apps_env_set` replaces the whole variable map. `apps_env_unset` removes one key. A missing key is ignored. `db_credentials` reveals a connection once. `db_backups_list` and `db_backups_create` are for PostgreSQL. `db_restore` creates a new service and does not change the source. When backups are not configured, those three tools return `precondition`. `github_repos_list` and `github_branches_list` list repositories through workspace GitHub App installs. They never return a token. Install from Settings → Connections.
 
 The personal workspace is private. An API token cannot create a workspace.
 
@@ -35,7 +37,7 @@ The personal workspace is private. An API token cannot create a workspace.
 
 `issues_list` and `issues_inspect` return `status` from the database only: `open`, `triaged`, `in_progress`, `waiting`, `resolved`, or `closed`. They do not call ClickUp. The customer does not set that status. Status is not live until someone refreshes it.
 
-`issues_refresh_status` takes `issue_id` (`iss_…`), pulls the ClickUp task status, maps it, and stores it. At most once per minute per issue. A report with no ClickUp task returns `precondition` and does not call ClickUp. A missing or empty `issue_id` returns `validation` and does not call the API. Do not invent a webhook tool. Prefer this tool when the host speaks MCP: the hosted server at `https://k8s.dflow.sh/mcp` serves it after the lab refresh deploy. The matching CLI command is `dflow issues:refresh-status ID`, which is not in the public `v1.3.3` install yet (use a source build until the next CLI release). The dashboard match is Check status on Settings → Issues.
+`issues_refresh_status` takes `issue_id` (`iss_…`), pulls the ClickUp task status, maps it, and stores it. At most once per minute per issue. A report with no ClickUp task returns `precondition` and does not call ClickUp. A missing or empty `issue_id` returns `validation` and does not call the API. There is no webhook tool; do not invent one. Prefer this tool when the host speaks MCP: the hosted server at `https://k8s.dflow.sh/mcp` serves it after the lab refresh deploy. The matching CLI command is `dflow issues:refresh-status ID`, which is not in the public `v1.3.3` install yet (use a source build until the next CLI release). The dashboard match is Check status on Settings → Issues.
 
 ## Confirmation
 
@@ -45,6 +47,7 @@ A delete or revoke returns `validation` and does not call the API when the confi
 | --- | --- | --- |
 | `apps_delete` | `confirm_name` | application name |
 | `db_delete` | `confirm_name` | service name |
+| `db_restore` | `confirm_name` | source service name |
 | `volumes_delete` | `confirm_name` | volume name |
 | `tokens_revoke` | `confirmation` | display prefix |
 | `apps_route_delete` | `confirm_host` | that host |

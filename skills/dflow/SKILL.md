@@ -28,16 +28,17 @@ npx skills add dflow-sh/dflow
 | `dflow-onboarding` | The person has no account. Signup through a hostname. |
 | `dflow-cli` | Run a command, read JSON, or delete something. |
 | `dflow-mcp` | The host speaks MCP. |
+| `dflow-cli` workspace stream | `apps:list --watch` and `apps:inspect --watch` follow `GET /v1/workspaces/{id}/events` when available, else `/watch`. |
 
 ## What a developer can do
 
 - Account. Register and sign in with a password typed at the prompt. `dflow login --google` and `dflow login --github` sign in when the server has that provider. Those two are not MCP tools.
 - Workspace. The personal workspace is private. Create another workspace before inviting someone. `dflow members:list`, `dflow members:role`, and `dflow members:remove` manage people on a workspace that is not personal. Remove requires `--confirm-email`.
 - Project and environment. `dflow projects:create` and `dflow environments:create` select what they create. `dflow projects:create NAME --environment ENVIRONMENT` creates both and selects both. No environment is invented. `dflow context:use` still saves a workspace, project, and environment when you set them yourself. `--region` on `dflow environments:create`, or on `dflow projects:create --environment`, picks the cluster. The application and its database stay on that cluster.
-- Application. Create it, deploy an image, set CPU and memory on that deploy, build from GitHub or a local directory with `dflow apps:build --path`, restart the running pods with `dflow apps:restart` without a new release, read logs and events, set env and secrets, roll back a release, and set a route.
-- Data. PostgreSQL, a Valkey cache with `dflow db:redis:create`, disks, tasks, and templates.
+- Application. Write `dflow.json` first. That file is the source of truth. Apply it with `dflow apps:document NAME --file dflow.json --yes`. The file names the image or the GitHub repository, the port, the route, and the env and secret names. A one-off `dflow apps:deploy` or `dflow apps:build` still updates the stored copy. When the dashboard changes that copy, write the difference back into the repository file. Do not print env values, and do not say whether a name is a secret.
+- Data. PostgreSQL, a Valkey cache with `dflow db:redis:create`, disks, tasks, templates, and `dflow groups:create` when several applications share one `dflow.json`.
 - Access. Workspace tokens and operations.
 
 ## Docs
 
-Use these skills and `dflow help` for this CLI. The lab manual is `https://docs.k8s.dflow.sh`. `https://docs.dflow.sh` is the running cloud. Do not use it for these commands. The browser client is not available. The public install repository is `dflow-sh/dflow`.
+Use these skills and `dflow help` for this CLI. The lab manual is `https://docs.k8s.dflow.sh`. `https://docs.dflow.sh` is the running cloud. Do not use it for these commands. The browser client is `/dashboard` on the API host. The public install repository is `dflow-sh/dflow`.
