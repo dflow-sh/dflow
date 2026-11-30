@@ -9,7 +9,7 @@ Run the existing `dflow` binary. Do not call the Kubernetes API and do not read 
 
 The default API is `https://k8s.dflow.sh`. Pass `--output json` and read `status`, `code`, `message`, and `request_id`. Text errors are `error: code: message`. Text mode does not require a request id. Do not retry a failed deploy.
 
-The path, in order: create an account, create a project, create an environment, deploy, and create a route so the app has a URL. Creating the project selects it. Creating the environment selects it. `dflow context:use` still saves a workspace, project, and environment when the person wants to set them.
+The path, in order: create an account, create a project, create an environment, write `dflow.json` and apply it, and create a route so the app has a URL. That file is the source of truth. Creating the project selects it. Creating the environment selects it. `dflow context:use` still saves a workspace, project, and environment when the person wants to set them.
 
 Agents install this skill with `npx skills add dflow-sh/dflow --skill dflow-onboarding`. The full set is `npx skills add dflow-sh/dflow`: `dflow`, `dflow-cli`, and `dflow-mcp` sit beside this skill.
 
@@ -21,7 +21,7 @@ Agents install this skill with `npx skills add dflow-sh/dflow --skill dflow-onbo
 
 3. Environment. `dflow environments:create NAME` in that project. That command selects the environment. Do not deploy before this step.
 
-4. Deploy. `dflow apps:create NAME`, then `dflow apps:deploy NAME --image IMAGE`. Read `status` from `--output json`. Deploy status `failed`: Stop. Show the message. Do not request a route.
+4. The file, then the deploy. Write `dflow.json` before the first deploy. It names this application, an image or a GitHub repository, the port, and `route`. Then `dflow apps:create NAME` and `dflow apps:document NAME --file dflow.json --yes`. That apply starts what the file declares and stores the file. A one-off image with no file is still `dflow apps:deploy NAME --image IMAGE`, and that command writes the stored copy. Read `status` from `--output json`. Deploy status `failed`: Stop. Show the message. Do not request a route. Do not print env values.
 
 5. Route. `dflow apps:route:set NAME` with no `--host` asks for the platform hostname. Do not invent a custom domain unless the person asked for one. `dflow apps:route:show NAME` prints `host`. Route returns a hostname: Stop. That hostname is the URL.
 

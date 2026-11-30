@@ -57,6 +57,10 @@ The exit code is still set. Read `code`, `message`, and `request_id`. Do not loo
 
 Without the flag, the command waits for a person to type.
 
+Write `dflow.json` before the first deploy. That file is the source of truth. Apply it with `apps:document NAME --file dflow.json --yes`. A later `apps:deploy`, `apps:build`, or dashboard edit updates the stored copy. When those differ from the repository file, show the difference and update the file. Do not print env values, and do not say whether a name is a secret.
+
+`groups:create NAME APP [APP...]` combines the stored files into one shared `dflow.json` and does not deploy. `groups:list` prints those groups. Pass `--output json` to read the file.
+
 ## Secrets
 
 `tokens:create` returns the secret once, in the JSON field `token`. Store it outside the repository. Do not write it into a file in git, a pull request, or a chat log. A later command cannot show it again.
