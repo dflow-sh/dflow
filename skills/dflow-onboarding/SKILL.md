@@ -1,13 +1,13 @@
 ---
 name: dflow-onboarding
-description: Use when taking a person from no dFlow account to a URL with the dflow CLI at https://k8s.dflow.sh. Signup, a private personal workspace, project, environment, context, image deploy, and a platform route.
+description: Use when taking a person from no dFlow account to a URL with the dflow CLI at https://api.dflow.sh. Signup, a private personal workspace, project, environment, context, image deploy, and a platform route.
 ---
 
 # Account to a URL
 
 Run the existing `dflow` binary. Do not call the Kubernetes API and do not read a kubeconfig. This skill names the commands. `dflow help` shows the flags.
 
-The default API is `https://k8s.dflow.sh`. Pass `--output json` and read `status`, `code`, `message`, and `request_id`. Text errors are `error: code: message`. Text mode does not require a request id. Do not retry a failed deploy.
+The default API is `https://api.dflow.sh`. Pass `--output json` and read `status`, `code`, `message`, and `request_id`. Text errors are `error: code: message`. Text mode does not require a request id. Do not retry a failed deploy.
 
 The path, in order: create an account, create a project, create an environment, write `dflow.json` and apply it, and create a route so the app has a URL. That file is the source of truth. Creating the project selects it. Creating the environment selects it. `dflow context:use` still saves a workspace, project, and environment when the person wants to set them.
 
