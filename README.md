@@ -23,7 +23,9 @@ dflow upgrade
 
 ## Sign in
 
-Point the CLI at the new platform API. The lab default is `https://k8s.dflow.sh`. Leave `--api` off when that is already your default.
+The CLI default is `https://api.dflow.sh`. Leave `--api` off for that server. The lab server is `https://k8s.dflow.sh`, selected with `--api` or `DFLOW_API`.
+
+The published `v1.4.0` binary still calls `https://k8s.dflow.sh`. The next release is the one that asks once before forgetting a saved lab login. The account stays.
 
 ```bash
 dflow auth:register --email you@example.com
@@ -63,7 +65,7 @@ npx skills add dflow-sh/dflow --skill dflow-mcp
 | `dflow-cli` | Run `dflow`, read JSON, and confirm a delete |
 | `dflow-mcp` | Call dFlow through MCP |
 
-The MCP server is `https://k8s.dflow.sh/mcp`. These skills tell the agent how to use the CLI and that server. They do not connect the server by themselves. Signup stays on the CLI. The host sends a bearer token on each request.
+The MCP server is `https://api.dflow.sh/mcp`. These skills tell the agent how to use the CLI and that server. They do not connect the server by themselves. Signup stays on the CLI. The host sends a bearer token on each request.
 
 ## License
 
