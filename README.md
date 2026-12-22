@@ -1,6 +1,6 @@
 # dflow
 
-This repository is the **public install and release home** for the `dflow` CLI used with the new dFlow control plane (the private `dflow-sh/new` source tree). It is not the old `dflow.sh` / `app.dflow.sh` product.
+This repository is the **public install and release home** for the `dflow` CLI used with the dFlow control plane (the private `dflow-sh/new` source tree). The website is `https://dflow.sh`. `https://app.dflow.sh` is the older cloud dashboard.
 
 One command installs the CLI. `dflow upgrade` replaces that binary later. You do not install Go.
 
@@ -31,7 +31,7 @@ dflow upgrade
 
 The CLI default is `https://api.dflow.sh`. Leave `--api` off for that server. The lab server for the team is `https://api.lab.dflow.sh`, selected with `--api` or `DFLOW_API`.
 
-The latest release is `v1.4.5`. After install, run `dflow help`. Use the command names that help prints. A later source build can name the same actions with a noun and a verb.
+The latest release is `v1.4.8`. After install, run `dflow help`. Use the command names that help prints.
 
 ```bash
 dflow login

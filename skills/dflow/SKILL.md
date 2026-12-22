@@ -1,6 +1,6 @@
 ---
 name: dflow
-description: Use when a person asks what this dFlow CLI can do, which skill to follow, where the docs are, or why this control plane exists. The API is https://api.dflow.sh. The motto is that dFlow runs the machines and bills deploys by use. The running cloud at dflow.sh is a different product.
+description: Use when a person asks what this dFlow CLI can do, which skill to follow, where the docs are, or why this control plane exists. The API is https://api.dflow.sh. The website is https://dflow.sh. The motto is that dFlow runs the machines and bills deploys by use.
 ---
 
 # dFlow
@@ -41,4 +41,4 @@ npx skills add dflow-sh/dflow
 
 ## Docs
 
-Use these skills and `dflow help` for this CLI. The manual is `https://dflow.sh/docs`. The lab manual is `https://lab.dflow.sh/docs`. `https://docs.dflow.sh` is the running cloud. Do not use it for these commands. The browser client is `/dashboard` on `https://dflow.sh`. The public install repository is `dflow-sh/dflow`.
+Use these skills and `dflow help` for this CLI. The manual is `https://dflow.sh/docs`. The lab manual is `https://lab.dflow.sh/docs`. `https://docs.dflow.sh` is the older cloud. Do not use it for these commands. The browser client is `/dashboard` on `https://dflow.sh`. The public install repository is `dflow-sh/dflow`.
