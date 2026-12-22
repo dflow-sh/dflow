@@ -5,7 +5,7 @@ description: Use when a person asks what this dFlow CLI can do, which skill to f
 
 # dFlow
 
-This is the dFlow command line and its MCP server. The API is `https://api.dflow.sh`. The lab API for the team is `https://k8s.dflow.sh`. The product word is workspace. A project contains environments. An application runs in one environment. A route gives that application a hostname.
+This is the dFlow command line and its MCP server. The API is `https://api.dflow.sh`. The lab API for the team is `https://api.lab.dflow.sh`. The product word is workspace. A project contains environments. An application runs in one environment. A route gives that application a hostname.
 
 The motto for this control plane: nothing to bring. dFlow runs the machines and bills the deploys you use. Attach a cluster only if you already have one. Billing is not built. The full story, including the running cloud and the public install repository, is `docs/PRODUCT.md`.
 
@@ -28,17 +28,17 @@ npx skills add dflow-sh/dflow
 | `dflow-onboarding` | The person has no account. Signup through a hostname. |
 | `dflow-cli` | Run a command, read JSON, or delete something. |
 | `dflow-mcp` | The host speaks MCP. |
-| `dflow-cli` workspace stream | `apps:list --watch` and `apps:inspect --watch` follow `GET /v1/workspaces/{id}/events` when available, else `/watch`. |
+| `dflow-cli` workspace stream | `app list --watch` and `app get --watch` follow `GET /v1/workspaces/{id}/events` when available, else `/watch`. |
 
 ## What a developer can do
 
-- Account. Register and sign in with a password typed at the prompt. `dflow login --google` and `dflow login --github` sign in when the server has that provider. Those two are not MCP tools.
-- Workspace. The personal workspace is private. Create another workspace before inviting someone. `dflow members:list`, `dflow members:role`, and `dflow members:remove` manage people on a workspace that is not personal. Remove requires `--confirm-email`.
-- Project and environment. `dflow projects:create` and `dflow environments:create` select what they create. `dflow projects:create NAME --environment ENVIRONMENT` creates both and selects both. No environment is invented. `dflow context:use` still saves a workspace, project, and environment when you set them yourself. `--region` on `dflow environments:create`, or on `dflow projects:create --environment`, picks the cluster. The application and its database stay on that cluster.
-- Application. Write `dflow.json` first. That file is the source of truth. Apply it with `dflow apps:document NAME --file dflow.json --yes`. The file names the image or the GitHub repository, the port, the route, and the env and secret names. A one-off `dflow apps:deploy` or `dflow apps:build` still updates the stored copy. When the dashboard changes that copy, write the difference back into the repository file. Do not print env values, and do not say whether a name is a secret.
-- Data. PostgreSQL, MySQL, MongoDB, and Redis. Redis is `dflow db:redis:create` with provider id `redis`. MySQL is `dflow db:mysql:create`. MongoDB is `dflow db:mongodb:create`. Link variables are `DFLOW_DATABASE_*` for SQL and MongoDB, and `DFLOW_REDIS_*` for Redis. Disks, tasks, templates, and `dflow groups:create` when several applications share one `dflow.json`.
+- Account. When the server is invite-only, `dflow beta join` asks for access and the reply has no code. Register and sign in with a password typed at the prompt. `dflow beta invite EMAIL` sends one invite from an account that can. `dflow login --google` and `dflow login --github` sign in when the server has that provider. Those two are not MCP tools.
+- Workspace. The personal workspace is private. Create another workspace before inviting someone. `dflow member list`, `dflow member role`, and `dflow member remove` manage people on a workspace that is not personal. Remove requires `--confirm EMAIL`.
+- Project and environment. `dflow project create` and `dflow environment create` select what they create. `dflow project create NAME --environment ENVIRONMENT` creates both and selects both. No environment is invented. `dflow context use` still saves a workspace, project, and environment when you set them yourself. `--region` on `dflow environment create`, or on `dflow project create --environment`, picks the cluster. The application and its database stay on that cluster.
+- Application. Write `dflow.json` first, and keep working through that file. It is the source of truth. `dflow init` writes it and `dflow up` takes it to a URL. Apply it by hand with `dflow app document NAME --file dflow.json --yes`. Writes are staged: nothing runs until `dflow deploy --yes`. The file names the image or the GitHub repository, the port, the route, and the env and secret names. A later change goes in `dflow.json` and is applied again. A one-off `dflow app deploy` or `dflow app build` still updates the stored copy. When the dashboard changes that copy, write the difference back into the repository file. Do not print env values, and do not say whether a name is a secret.
+- Data. PostgreSQL, MySQL, MongoDB, and Redis. Redis is `dflow database create --engine redis` with provider id `redis`. MySQL is `dflow database create --engine mysql`. MongoDB is `dflow database create --engine mongodb`. Link variables are `DFLOW_DATABASE_*` for SQL and MongoDB, and `DFLOW_REDIS_*` for Redis. Disks, tasks, templates, and `dflow group create` when several applications share one `dflow.json`.
 - Access. Workspace tokens and operations.
 
 ## Docs
 
-Use these skills and `dflow help` for this CLI. The lab manual is `https://docs.k8s.dflow.sh`. `https://docs.dflow.sh` is the running cloud. Do not use it for these commands. The browser client is `/dashboard` on the API host. The public install repository is `dflow-sh/dflow`.
+Use these skills and `dflow help` for this CLI. The manual is `https://dflow.sh/docs`. The lab manual is `https://lab.dflow.sh/docs`. `https://docs.dflow.sh` is the running cloud. Do not use it for these commands. The browser client is `/dashboard` on `https://dflow.sh`. The public install repository is `dflow-sh/dflow`.
