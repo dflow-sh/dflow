@@ -31,7 +31,7 @@ dflow upgrade
 
 The CLI default is `https://api.dflow.sh`. Leave `--api` off for that server. The lab server for the team is `https://api.lab.dflow.sh`, selected with `--api` or `DFLOW_API`.
 
-The latest release is `v1.4.3`. After install, run `dflow help`. Use the command names that help prints. A later source build can name the same actions with a noun and a verb.
+The latest release is `v1.4.5`. After install, run `dflow help`. Use the command names that help prints. A later source build can name the same actions with a noun and a verb.
 
 ```bash
 dflow login
