@@ -78,7 +78,7 @@ Write `dflow.json` before the first deploy, and put later changes in that same f
 
 `token create` returns the secret once, in the JSON field `token`. Store it outside the repository. Do not write it into a file in git, a pull request, or a chat log. A later command cannot show it again.
 
-A password is typed at the `Password:` prompt. It is not a flag and it is not an MCP argument. Do not write it into a chat log.
+A password is typed at the `Password:` prompt. It is not a flag and it is not an MCP argument. Do not write it into a chat log. When the server sets a terms version, `dflow auth register` says signing up means you agree to the Terms and Privacy Policy, prints the Terms and Privacy Policy links, then asks whether to continue signup or cancel. A script passes `--accept-terms`.
 
 `dflow login --google` and `dflow login --github` print a URL and poll. They do not print the token. They are not the signup path. `dflow app deploy` accepts `--cpu-millicores` and `--memory-mi`. `dflow app build APP --path DIR` uploads that directory, at most 100MB after skipping `.git`, `node_modules`, and `.env`. Do not pass `--repo` and `--path` together. `dflow app restart APP` replaces pods and does not create a release. `dflow app metrics APP` and `dflow database metrics SVC` read CPU, memory, and network usage metrics plus metered totals (`--range`, `--from`/`--to`, `--step`, `--metrics`, `--instance`, `--group-by`, `--summary-only`, `--output json`); exit 6 means metrics query credentials are not configured on the API. `dflow app usage` reads CPU and memory for the current environment, or history for one application, and returns `supported` and a reason instead of that exit. `dflow app request-logs` and `dflow app traffic` read requests for the current environment. A request id is shown only when the line has one. There is no live follow. `dflow member list`, `dflow member role`, and `dflow member remove --confirm-email` manage people. A personal workspace refuses a role change and a remove.
 
@@ -93,6 +93,10 @@ MongoDB is one instance, still a replica set.
 Backups and restore work for PostgreSQL, MySQL, and Redis when the object store driver is `s3`. The schedule default is 02:00 UTC, five-field cron `0 2 * * *`, kept 7 days. Point-in-time restore is on for those three. MongoDB backups are not available. The backup commands return that backups are not available. `database delete` and `database restore` need `--confirm-name`. Deleting a database does not delete the bucket copy.
 
 `project create` and `environment create` accept `--idempotency-key`. Repeat the same key and the same body to get the original result.
+
+## Jobs
+
+`dflow job get NAME --app` reads one job. `dflow job logs NAME --app` reads the latest run. `--run OPERATION` reads that run. `--follow` follows that run. Create, schedule, and delete still stage.
 
 ## Reported issues
 

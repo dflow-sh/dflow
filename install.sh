@@ -126,6 +126,8 @@ install_dflow() {
 	printf '%s\n' "$dest"
 }
 
-if [ "$(basename "$0")" = "install.sh" ]; then
+# curl | sh names this process sh, not install.sh. Tests source the file and set
+# DFLOW_INSTALL_LIB=1 so they can call the functions without downloading.
+if [ "${DFLOW_INSTALL_LIB:-}" != "1" ]; then
 	install_dflow
 fi

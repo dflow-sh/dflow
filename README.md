@@ -7,7 +7,7 @@ One command installs the CLI. `dflow upgrade` replaces that binary later. You do
 ## Install
 
 ```bash
-curl -fsSL https://github.com/dflow-sh/dflow/releases/latest/download/install.sh | sh
+curl -fsSL https://dflow.sh/install.sh | sh
 ```
 
 The script checks SHA-256 and writes `~/.local/bin/dflow`. It adds that directory to `PATH` only when the shell config does not already contain it.
@@ -15,7 +15,7 @@ The script checks SHA-256 and writes `~/.local/bin/dflow`. It adds that director
 On Windows, in PowerShell:
 
 ```powershell
-irm https://github.com/dflow-sh/dflow/releases/latest/download/install.ps1 | iex
+irm https://dflow.sh/install.ps1 | iex
 ```
 
 ## Update
@@ -31,7 +31,7 @@ dflow upgrade
 
 The CLI default is `https://api.dflow.sh`. Leave `--api` off for that server. The lab server for the team is `https://api.lab.dflow.sh`, selected with `--api` or `DFLOW_API`.
 
-The latest release is `v1.4.8`. After install, run `dflow help`. Use the command names that help prints.
+The latest release is `v1.4.9`. After install, run `dflow help`. Use the command names that help prints.
 
 ```bash
 dflow login
