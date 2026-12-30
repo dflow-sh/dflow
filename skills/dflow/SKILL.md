@@ -14,8 +14,10 @@ Do not call the Kubernetes API. Do not read a kubeconfig. `dflow-server` install
 Install the CLI:
 
 ```bash
-curl -fsSL https://github.com/dflow-sh/dflow/releases/latest/download/install.sh | sh
+curl -fsSL https://dflow.sh/install.sh | sh
 ```
+
+On the lab, the same script is `https://lab.dflow.sh/install.sh`.
 
 Install the agent skills from the same repository:
 
@@ -36,7 +38,8 @@ npx skills add dflow-sh/dflow
 - Workspace. The personal workspace is private. Create another workspace before inviting someone. `dflow member list`, `dflow member role`, and `dflow member remove` manage people on a workspace that is not personal. Remove requires `--confirm EMAIL`.
 - Project and environment. `dflow project create` and `dflow environment create` select what they create. `dflow project create NAME --environment ENVIRONMENT` creates both and selects both. No environment is invented. `dflow context use` still saves a workspace, project, and environment when you set them yourself. `--region` on `dflow environment create`, or on `dflow project create --environment`, picks the cluster. The application and its database stay on that cluster.
 - Application. Write `dflow.json` first, and keep working through that file. It is the source of truth. `dflow init` writes it and `dflow up` takes it to a URL. Apply it by hand with `dflow app document NAME --file dflow.json --yes`. Writes are staged: nothing runs until `dflow deploy --yes`. The file names the image or the GitHub repository, the port, the route, and the env and secret names. A later change goes in `dflow.json` and is applied again. A one-off `dflow app deploy` or `dflow app build` still updates the stored copy. When the dashboard changes that copy, write the difference back into the repository file. Do not print env values, and do not say whether a name is a secret.
-- Data. PostgreSQL, MySQL, MongoDB, and Redis. Redis is `dflow database create --engine redis` with provider id `redis`. MySQL is `dflow database create --engine mysql`. MongoDB is `dflow database create --engine mongodb`. Link variables are `DFLOW_DATABASE_*` for SQL and MongoDB, and `DFLOW_REDIS_*` for Redis. Disks, tasks, templates, and `dflow group create` when several applications share one `dflow.json`.
+- Data. PostgreSQL, MySQL, MongoDB, and Redis. Redis is `dflow database create --engine redis` with provider id `redis`. MySQL is `dflow database create --engine mysql`. MongoDB is `dflow database create --engine mongodb`. Link variables are `DFLOW_DATABASE_*` for SQL and MongoDB, and `DFLOW_REDIS_*` for Redis. Disks, jobs, templates, and `dflow group create` when several applications share one `dflow.json`.
+Jobs are created from the service Jobs tab, or with `dflow job create` and `dflow job schedule`. `dflow job get NAME --app` reads one job. `dflow job logs NAME --app` reads the latest run.
 - Access. Workspace tokens and operations.
 
 ## Docs

@@ -5,7 +5,7 @@ description: Use when an agent calls dFlow through MCP. The hosted server is htt
 
 # dFlow MCP
 
-Prefer MCP when the host already speaks MCP. Otherwise follow `dflow-cli` and pass `--output json`. A password is not an MCP argument.
+Prefer MCP when the host already speaks MCP. Otherwise follow `dflow-cli` and pass `--output json`. A password is not an MCP argument. Signup stays on the CLI or the website. Signing up means the person agrees to the Terms and Privacy Policy. MCP does not collect that acceptance.
 
 The hosted server is `https://api.dflow.sh/mcp`. Each request sends `Authorization: Bearer` with a token from `dflow token create` or from the saved login. MCP does not start Google or GitHub sign-in. Those logins stay on the CLI. There is no long-lived server session. A missing bearer token returns `unauthenticated` and does not call the API.
 
@@ -79,3 +79,5 @@ A delete or revoke returns `validation` and does not call the API when the confi
 | `job_delete` | `confirm_name` | job name |
 | `oauth_grant_delete` | `confirm_name` | that `grant_id` |
 | `database_credentials` with `reveal: true` | `confirmation` | `yes` |
+
+`job_get` and `job_run_logs` are read-only. `job_logs` reads the latest run.
