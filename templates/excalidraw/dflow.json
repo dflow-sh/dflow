@@ -1,0 +1,16 @@
+{
+  "$schema": "../dflow.schema.json",
+  "name": "excalidraw",
+  "summary": "Excalidraw online diagramming tool",
+  "applications": [
+    {
+      "name": "excalidraw",
+      "image": "excalidraw/excalidraw:latest",
+      "port": 80,
+      "replicas": 1,
+      "route": { "public": true },
+      "env": { "PORT": "80" }
+    }
+  ],
+  "services": []
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "../dflow.schema.json",
+  "name": "drawio",
+  "summary": "draw.io diagramming application",
+  "applications": [
+    {
+      "name": "drawio",
+      "image": "jgraph/drawio:latest",
+      "port": 8080,
+      "replicas": 1,
+      "route": { "public": true }
+    }
+  ],
+  "services": []
+}

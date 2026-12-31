@@ -1,0 +1,16 @@
+{
+  "$schema": "../dflow.schema.json",
+  "name": "vaultwarden",
+  "summary": "Vaultwarden password manager",
+  "applications": [
+    {
+      "name": "vaultwarden",
+      "image": "vaultwarden/server:latest",
+      "port": 80,
+      "replicas": 1,
+      "route": { "public": true },
+      "volume": { "mount": "/data", "size": "1Gi", "storage_class": "local-path" }
+    }
+  ],
+  "services": []
+}

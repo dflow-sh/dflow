@@ -1,0 +1,17 @@
+{
+  "$schema": "../dflow.schema.json",
+  "name": "pocketbase",
+  "summary": "PocketBase backend with SQLite",
+  "applications": [
+    {
+      "name": "pocketbase",
+      "image": "adrianmusante/pocketbase:0.39",
+      "port": 8090,
+      "replicas": 1,
+      "route": { "public": true },
+      "volume": { "mount": "/pocketbase", "size": "1Gi", "storage_class": "local-path" },
+      "env": { "POCKETBASE_PORT_NUMBER": "8090" }
+    }
+  ],
+  "services": []
+}

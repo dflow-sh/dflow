@@ -1,0 +1,20 @@
+{
+  "$schema": "../dflow.schema.json",
+  "name": "ollama",
+  "summary": "Ollama local LLM server",
+  "applications": [
+    {
+      "name": "ollama",
+      "image": "ollama/ollama:0.32.5",
+      "port": 11434,
+      "replicas": 1,
+      "route": { "public": true },
+      "volume": { "mount": "/root/.ollama", "size": "10Gi", "storage_class": "local-path" },
+      "env": {
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_ORIGINS": "*"
+      }
+    }
+  ],
+  "services": []
+}

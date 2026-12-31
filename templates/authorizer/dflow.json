@@ -1,0 +1,28 @@
+{
+  "$schema": "../dflow.schema.json",
+  "name": "authorizer",
+  "summary": "Authorizer authentication server with PostgreSQL and Redis",
+  "applications": [
+    {
+      "name": "authorizer",
+      "image": "lakhansamani/authorizer:1.4.4",
+      "port": 8080,
+      "replicas": 1,
+      "route": { "public": true },
+      "env": {
+        "DATABASE_TYPE": "postgres",
+        "PORT": "8080",
+        "DISABLE_PLAYGROUND": "false"
+      },
+      "secrets": {
+        "DATABASE_URL": { "service": "authorizer-db", "field": "url" },
+        "REDIS_URL": { "service": "authorizer-redis", "field": "url" },
+        "ADMIN_SECRET": { "generate": true }
+      }
+    }
+  ],
+  "services": [
+    { "name": "authorizer-db", "provider": "postgresql", "database": "authorizer", "storage": "1Gi" },
+    { "name": "authorizer-redis", "provider": "redis", "database": "authorizer", "storage": "1Gi" }
+  ]
+}

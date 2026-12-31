@@ -1,0 +1,32 @@
+{
+  "$schema": "../dflow.schema.json",
+  "name": "paperclip",
+  "summary": "Paperclip agent orchestration with PostgreSQL",
+  "applications": [
+    {
+      "name": "paperclip",
+      "image": "ghcr.io/paperclipai/paperclip:latest",
+      "port": 3100,
+      "replicas": 1,
+      "route": { "public": true },
+      "volume": { "mount": "/paperclip", "size": "10Gi", "storage_class": "local-path" },
+      "env": {
+        "HOST": "0.0.0.0",
+        "PORT": "3100",
+        "SERVE_UI": "true",
+        "PAPERCLIP_HOME": "/paperclip",
+        "PAPERCLIP_INSTANCE_ID": "default",
+        "PAPERCLIP_DEPLOYMENT_MODE": "authenticated",
+        "PAPERCLIP_DEPLOYMENT_EXPOSURE": "private"
+      },
+      "secrets": {
+        "DATABASE_URL": { "service": "paperclip-db", "field": "url" },
+        "BETTER_AUTH_SECRET": { "generate": true },
+        "PAPERCLIP_TOOL_ACTION_SIGNING_SECRET": { "generate": true }
+      }
+    }
+  ],
+  "services": [
+    { "name": "paperclip-db", "provider": "postgresql", "database": "paperclip", "storage": "1Gi" }
+  ]
+}
