@@ -1,0 +1,23 @@
+{
+  "$schema": "../dflow.schema.json",
+  "name": "litellm",
+  "summary": "LiteLLM proxy with PostgreSQL",
+  "applications": [
+    {
+      "name": "litellm",
+      "image": "docker.litellm.ai/berriai/litellm-database:v1.95.0",
+      "port": 4000,
+      "replicas": 1,
+      "route": { "public": true },
+      "env": { "STORE_MODEL_IN_DB": "True" },
+      "secrets": {
+        "DATABASE_URL": { "service": "litellm-db", "field": "url" },
+        "LITELLM_MASTER_KEY": { "generate": true },
+        "LITELLM_SALT_KEY": { "generate": true }
+      }
+    }
+  ],
+  "services": [
+    { "name": "litellm-db", "provider": "postgresql", "database": "litellm", "storage": "1Gi" }
+  ]
+}

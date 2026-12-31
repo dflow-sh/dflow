@@ -1,0 +1,18 @@
+{
+  "$schema": "../dflow.schema.json",
+  "name": "flowise",
+  "summary": "Flowise visual LLM workflow builder",
+  "applications": [
+    {
+      "name": "flowise",
+      "image": "flowiseai/flowise:3.1.2",
+      "port": 3000,
+      "replicas": 1,
+      "cpu_millicores": 1000,
+      "memory_mi": 2048,
+      "route": { "public": true },
+      "volume": { "mount": "/root/.flowise", "size": "10Gi", "storage_class": "local-path" }
+    }
+  ],
+  "services": []
+}

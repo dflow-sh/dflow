@@ -1,0 +1,21 @@
+{
+  "$schema": "../dflow.schema.json",
+  "name": "openhands",
+  "summary": "OpenHands agent canvas",
+  "applications": [
+    {
+      "name": "openhands",
+      "image": "ghcr.io/openhands/agent-canvas:latest",
+      "port": 8000,
+      "replicas": 1,
+      "route": { "public": true },
+      "volume": { "mount": "/home/openhands/.openhands", "size": "10Gi", "storage_class": "local-path" },
+      "env": { "PORT": "8000" },
+      "secrets": {
+        "OH_SECRET_KEY": { "generate": true },
+        "LOCAL_BACKEND_API_KEY": { "generate": true }
+      }
+    }
+  ],
+  "services": []
+}

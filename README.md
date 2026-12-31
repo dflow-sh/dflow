@@ -43,7 +43,7 @@ dflow help
 
 `dflow version` prints the release. A binary built from source prints `dev`, and `dflow upgrade` refuses it.
 
-The recipe files in [`templates/`](./templates) are the official catalog copies for this CLI: 9router, Adminer, AnythingLLM, code-server, Directus, DocuSeal, Gitea, Grafana, Hasura, Langflow, Memos, Metabase, n8n, NocoDB, Redmine, Stirling PDF, Trilium, Umami, Unleash, and Uptime Kuma.
+The 32 recipe files in [`templates/`](./templates) are the official catalog copies for this CLI: 9router, Adminer, AnythingLLM, Authorizer, code-server, Directus, DocuSeal, draw.io, Excalidraw, Flowise, Gitea, Grafana, Hasura, Langflow, LiteLLM, LocalAI, Memos, Metabase, n8n, NocoDB, Ollama, Open WebUI, OpenHands, Paperclip, PocketBase, Redmine, Stirling PDF, Trilium, Umami, Unleash, Uptime Kuma, and Vaultwarden.
 
 The manual is `https://dflow.sh/docs`. The lab manual is `https://lab.dflow.sh/docs`.
 

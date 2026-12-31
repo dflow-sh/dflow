@@ -1,0 +1,22 @@
+{
+  "$schema": "../dflow.schema.json",
+  "name": "open-webui",
+  "summary": "Open WebUI chat interface",
+  "applications": [
+    {
+      "name": "open-webui",
+      "image": "openwebui/open-webui:0.11.0",
+      "port": 8080,
+      "replicas": 1,
+      "route": { "public": true },
+      "volume": { "mount": "/app/backend/data", "size": "10Gi", "storage_class": "local-path" },
+      "env": {
+        "WEBUI_AUTH": "True",
+        "ENABLE_SIGNUP": "True",
+        "DEFAULT_USER_ROLE": "pending"
+      },
+      "secrets": { "WEBUI_SECRET_KEY": { "generate": true } }
+    }
+  ],
+  "services": []
+}

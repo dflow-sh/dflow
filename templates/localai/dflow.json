@@ -1,0 +1,21 @@
+{
+  "$schema": "../dflow.schema.json",
+  "name": "localai",
+  "summary": "LocalAI OpenAI-compatible local model server",
+  "applications": [
+    {
+      "name": "localai",
+      "image": "localai/localai:v3.12.1",
+      "port": 8080,
+      "replicas": 1,
+      "route": { "public": true },
+      "volume": { "mount": "/models", "size": "10Gi", "storage_class": "local-path" },
+      "env": {
+        "MODELS_PATH": "/models",
+        "THREADS": "4"
+      },
+      "secrets": { "LOCALAI_API_KEY": { "generate": true } }
+    }
+  ],
+  "services": []
+}
